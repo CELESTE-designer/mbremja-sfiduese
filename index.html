@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MBREMJA SFIDUESE</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, #3a2a00 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, #2b2100 0%, transparent 25%),
+        linear-gradient(135deg, #000000, #090909, #171100);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       MOVING STARS
+    ========================== */
+
+    .stars,
+    .stars::before,
+    .stars::after {
+      position: fixed;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, #fff 1px, transparent 1px),
+        radial-gradient(circle, #ffd700 1px, transparent 1px),
+        radial-gradient(circle, #fff8c4 1px, transparent 1px);
+      background-size: 90px 90px, 140px 140px, 190px 190px;
+      animation: moveStars 18s linear infinite;
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .stars::before {
+      animation-duration: 28s;
+      opacity: 0.25;
+      transform: scale(1.5);
+    }
+
+    .stars::after {
+      animation-duration: 40s;
+      opacity: 0.18;
+      transform: scale(2);
+    }
+
+    @keyframes moveStars {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(180px);
+      }
+    }
+
+    /* =========================
+       FALLING SHOOTING STARS
+    ========================== */
+
+    .shooting-star {
+      position: fixed;
+      width: 3px;
+      height: 90px;
+      background: linear-gradient(to bottom, transparent, #ffd700, white);
+      border-radius: 50%;
+      transform: rotate(45deg);
+      opacity: 0;
+      z-index: 1;
+      animation: shooting 5s linear infinite;
+    }
+
+    .s1 {
+      top: -100px;
+      left: 15%;
+      animation-delay: 1s;
+    }
+
+    .s2 {
+      top: -100px;
+      left: 55%;
+      animation-delay: 3s;
+    }
+
+    .s3 {
+      top: -100px;
+      left: 85%;
+      animation-delay: 5s;
+    }
+
+    @keyframes shooting {
+      0% {
+        transform: translate(0, 0) rotate(45deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      40% {
+        transform: translate(500px, 500px) rotate(45deg);
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* =========================
+       MAIN CONTENT
+    ========================== */
+
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: auto;
+      padding: 55px 20px 80px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: clamp(42px, 8vw, 82px);
+      font-weight: 900;
+      letter-spacing: 5px;
+
+      background: linear-gradient(
+        90deg,
+        #8f6b00,
+        #ffd700,
+        #fff4a3,
+        #ffd700,
+        #8f6b00
+      );
+
+      background-size: 300%;
+      -webkit-background-clip: text;
+      color: transparent;
+
+      animation: goldShine 4s linear infinite;
+
+      text-shadow:
+        0 0 15px rgba(255, 215, 0, 0.35);
+    }
+
+    @keyframes goldShine {
+      0% {
+        background-position: 0%;
+      }
+
+      100% {
+        background-position: 300%;
+      }
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: clamp(18px, 3vw, 28px);
+      letter-spacing: 4px;
+      color: #fff5b0;
+      font-weight: 600;
+    }
+
+    .line {
+      width: 180px;
+      height: 2px;
+      margin: 28px auto 45px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #ffd700,
+        transparent
+      );
+
+      box-shadow: 0 0 15px #ffd700;
+    }
+
+    .instructions {
+      margin-bottom: 40px;
+      color: #d8d8d8;
+      font-size: 17px;
+    }
+
+    /* =========================
+       PEOPLE GRID
+    ========================== */
+
+    .people {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 28px;
+    }
+
+    .person {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 215, 0, 0.08),
+        rgba(0, 0, 0, 0.75)
+      );
+
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 22px;
+      padding: 25px 15px;
+
+      backdrop-filter: blur(10px);
+
+      box-shadow:
+        0 0 20px rgba(255, 215, 0, 0.08),
+        inset 0 0 20px rgba(255, 215, 0, 0.03);
+
+      transition: 0.35s ease;
+    }
+
+    .person:hover {
+      transform: translateY(-10px) scale(1.03);
+
+      border-color: #ffd700;
+
+      box-shadow:
+        0 0 30px rgba(255, 215, 0, 0.35),
+        inset 0 0 20px rgba(255, 215, 0, 0.08);
+    }
+
+    /* =========================
+       ICON
+    ========================== */
+
+    .icon {
+      width: 100px;
+      height: 100px;
+      margin: auto;
+
+      border-radius: 50%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 42px;
+
+      background:
+        radial-gradient(circle at 35% 30%, #fff6b0, #ffd700 35%, #5e4300 100%);
+
+      color: #080808;
+
+      border: 3px solid #ffd700;
+
+      box-shadow:
+        0 0 15px rgba(255, 215, 0, 0.5),
+        inset 0 0 15px rgba(255, 255, 255, 0.4);
+
+      margin-bottom: 18px;
+    }
+
+    .name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 17px;
+    }
+
+    /* =========================
+       VOTE BUTTON
+    ========================== */
+
+    .vote {
+      display: inline-block;
+
+      text-decoration: none;
+
+      padding: 12px 28px;
+
+      border-radius: 30px;
+
+      font-weight: 900;
+      letter-spacing: 2px;
+
+      color: #050505;
+
+      background: linear-gradient(
+        135deg,
+        #fff2a0,
+        #ffd700,
+        #b88600
+      );
+
+      box-shadow:
+        0 0 15px rgba(255, 215, 0, 0.4);
+
+      transition: 0.25s ease;
+    }
+
+    .vote:hover {
+      transform: scale(1.08);
+
+      box-shadow:
+        0 0 30px rgba(255, 215, 0, 0.8);
+
+      background: linear-gradient(
+        135deg,
+        #ffffff,
+        #ffd700,
+        #fff0a0
+      );
+    }
+
+    .vote:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+      margin-top: 70px;
+      color: #777;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 900px) {
+      .people {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .people {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .person {
+        padding: 20px 10px;
+      }
+
+      .icon {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+      }
+
+      .name {
+        font-size: 17px;
+      }
+
+      .vote {
+        padding: 10px 20px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="stars"></div>
+
+  <div class="shooting-star s1"></div>
+  <div class="shooting-star s2"></div>
+  <div class="shooting-star s3"></div>
+
+  <!-- Main -->
+  <main class="container">
+
+    <h1 class="title">MBREMJA SFIDUESE</h1>
+
+    <p class="subtitle">
+      A Je Nje Sfidues I Mire?
+    </p>
+
+    <div class="line"></div>
+
+    <p class="instructions">
+      Zgjidh <strong>1 person</strong> që mendon se meriton të jetë pjesë e JURISË.
+    </p>
+
+    <section class="people">
+
+    
+
+      <!-- FITNETE -->
+      <div class="person">
+        <div class="icon">⭐</div>
+        <div class="name">Fitnete</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- FATJON -->
+      <div class="person">
+        <div class="icon">🔥</div>
+        <div class="name">Fatjon</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- MIRA -->
+      <div class="person">
+        <div class="icon">💎</div>
+        <div class="name">Mira</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- BLERINA -->
+      <div class="person">
+        <div class="icon">✨</div>
+        <div class="name">Blerina</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- DORINA -->
+      <div class="person">
+        <div class="icon">🌙</div>
+        <div class="name">Dorina</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- FJORI -->
+      <div class="person">
+        <div class="icon">⚡</div>
+        <div class="name">Fjori</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- IDA -->
+      <div class="person">
+        <div class="icon">🌟</div>
+        <div class="name">Ida</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- LEDJO -->
+      <div class="person">
+        <div class="icon">🏆</div>
+        <div class="name">Ledjo</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- SELDI -->
+      <div class="person">
+        <div class="icon">💫</div>
+        <div class="name">Seldi</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+      </div>
+
+      <!-- ASNJE -->
+      <div class="person">
+        <div class="icon"></div>
+        <div class="name">Asnje</div>
+        <a class="vote"
+           href="https://docs.google.com/forms/d/1UZl0xnV3Iiq2yrsq3RHaa3kNMGSokDZQsNPQQMerCx8/viewform"
+           target="_blank">
+          VOTO
+        </a>
+        </div>
+
+    </section>
+
+    <footer>
+      © MBREMJA SFIDUESE • JURIA 2026
+    </footer>
+
+  </main>
+
+</body>
+</html>
